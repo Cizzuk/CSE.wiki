@@ -1,5 +1,3 @@
-# Viewの構成
-
 CSEはSwiftUIでGUI部分を開発しています。おおまかに7つのシーンがあります。
 
 ## MainView
