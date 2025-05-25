@@ -50,7 +50,7 @@ iCloud関連機能はCloudKitManagerクラスが担当しているのでここ�
 
 第一引数はCSEData型で、変換して欲しいカスタム検索エンジンのデータを入れます。
 
-第一引数が[String: CSEData]型の場合、複数のQuick Search Engineのデータとして扱われ、そのリストを[String: Any]型で返します。
+第一引数が[String: CSEData]型の場合、複数のQuick Search Engineのデータとして扱われ、そのリストを[String: [String: Any]]型で返します。
 
 ## parseDeviceCSEs
 
@@ -94,7 +94,27 @@ URLが空白(`""`)です。Quick Search EngineのURLは空白にできません�
 
 変更先のキーワードがすでに使用されています。
 
+## replaceQuickCSEData
 
+デバイスの全てのQuick Search Engineを上書きします。
 
+これは主にiCloudからの復元時、あるいは初期化時に使用されます。
 
+第一引数は[String: CSEData]型あるいは[String: [String: Any]]で、Quick Search Engineのリストを入れます。
+
+## deleteQuickCSE
+
+デバイスからひとつのQuick Search Engineを削除します。
+
+第一引数がString型の場合、キーワードを指定して削除します。
+
+第一引数がIndexSet型の場合、インデックス番号を指定して削除します。
+
+## cleanPostData
+
+CSEData型のpostから、不要なデータを削除して`[[String: String]]`型で返します。
+
+`"key"`または`"value"`が欠損していたり、空白(`""`)だったりするデータを削除します。
+
+第一引数は`[[String: String]]`型でフィルタして欲しいPOST Dataを入れます。
 
