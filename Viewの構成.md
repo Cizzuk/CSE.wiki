@@ -9,18 +9,18 @@ CSEはSwiftUIでGUI部分を開発しています。おおまかに7つのシー
 カスタム検索エンジンの編集画面です。
 
 @Bindingで以下のデータを受け付けます。
-- cseType: デフォルトの検索エンジン、プライベート検索エンジン、クイック検索エンジンのどれか
-- cseID: クイック検索エンジンの場合、そのID(キーワード)
-- exCSEData: 設定画面の規定値。例えば「デフォルトの検索エンジン」ボタンを押したら現在のデフォルトの検索エンジンの設定を渡すことを想定しています。
+- cseType: String型、`defaultCSE, privateCSE, quickCSE`のどれか
+- cseID: String?型、Quick Search Engineの場合、そのID(キーワード)
+- exCSEData: CSEData型、設定画面の規定値。例えば「デフォルトの検索エンジン」ボタンを押したら現在のデフォルトの検索エンジンの設定を渡すことを想定しています。
 
 以下のViewもあります。
-- EditSEViewPostData: POSTデータを追加、編集、削除する画面です。EditSEViewのpostEntriesを編集します。
+- EditSEViewPostData: POSTデータを追加、編集、削除する画面です。
 - EditSEViewRecommend: 初期設定でも表示される「おすすめの検索エンジン」のリストを表示します。EditSEViewのCSEDataを上書きします。
 - EditSEViewCloudImport: iCloud上のデバイスから特定のカスタム検索エンジンをコピーするためのViewです。EditSEViewのCSEDataを上書きします。
 
 ## QuickSEListView
 
-クイック検索エンジンのリストを表示します。  
+Quick Search Engineのリストを表示します。  
 追加、削除、EditSEViewで開いて編集もします。
 
 ## Tutorial
@@ -34,7 +34,7 @@ Sheetです。CSEを初めて開いた時にユーザーのセットアップを
 - SafariTutorialRecommendSEView: よく利用される検索エンジンを表示して選択をするView。スキップも可能。
 - SafariTutorialImportView: iCloud上のデバイスから設定を全てインポートする場合に使用するView。
 
-これらのViewのうち、SafariTutorialView, SafariTutorialSecondViewはMainViewのボタンを押すと再表示することができます。
+これらのViewのうち、SafariTutorialView, SafariTutorialSecondViewは、MainViewのボタンを押すと再表示することができます。
 
 ## LicenseView
 
