@@ -3,7 +3,7 @@
 Customize Search Engineは、iOS, iPadOS, macOS, visionOS向けのSafari拡張機能を備えたアプリです。  
 Safariの検索エンジンを変更することが主な目的であり、さらに検索をより便利にする機能をいくつか備えています。
 
-このWikiはCustomize Search Engineの設計やソースコードに関する情報をメモとして残すものです。
+このWikiはCustomize Search Engineの設計やソースコードに関する情報をメモとして残すために使用されています。
 
 ## 外部リンク
 
