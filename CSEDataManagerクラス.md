@@ -52,3 +52,49 @@ iCloud関連機能はCloudKitManagerクラスが担当しているのでここ�
 
 第一引数が[String: CSEData]型の場合、複数のQuick Search Engineのデータとして扱われ、そのリストを[String: Any]型で返します。
 
+## parseDeviceCSEs
+
+DeviceCSEs型のデータをDefault Search Engine, Private Search Engine, Quick Search Enginesのデータに分解します。
+
+`defaultCSE: CSEData, privateCSE: CSEData, quickCSE: [String: CSEData]`で返されます。
+
+第一引数はDeviceCSEs型で、分解して欲しいデバイスのデータを入れます。
+
+## saveCSEData
+
+カスタム検索エンジンの設定をデバイスに保存し、可能な場合はiCloudにアップロードします。アップロードはCloudKitManagerクラスで行われます。
+
+第一引数はCSEData型で、保存したいカスタム検索エンジンのデータを入れます。
+
+### 第二引数がCSEType型の場合
+
+指定された検索エンジンのデータとして保存します。デフォルト値は`defaultCSE`です。
+
+`defaultCSE`または`privateCSE`でないと保存されません。
+
+### 第二引数がString型?の場合
+
+Quick Search Engineのデータとして保存されます。
+
+第二引数に元のキーワードを入れます。`nil`でない場合は元のキーワードのデータを削除します。
+
+第一引数のkeywordに変更先のキーワードを入れます、このキーワードのデータとして保存します。
+
+この場合はエラーがthrowsされることもあります。エラーは同クラスのsaveCSEDataError列挙型で返されます。各エラーは以下の通りです。
+
+#### keyBlank
+
+変更先のキーワードが空白(`""`)です。Quick Search Engineのキーワードは空白にできません。
+
+#### urlBlank
+
+URLが空白(`""`)です。Quick Search EngineのURLは空白にできません。
+
+#### keyUsed
+
+変更先のキーワードがすでに使用されています。
+
+
+
+
+
