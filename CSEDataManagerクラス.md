@@ -43,3 +43,12 @@ iCloud関連機能はCloudKitManagerクラスが担当しているのでここ�
 第一引数は[String: Any]型で、カスタム検索エンジンのデータを入れてください。Stringの部分を見て、欠損しているデータはデフォルト値が設定され、不要なデータは無視されます。
 
 `id`引数はString?型で、Quick Search Engineのキーワードを指定します。デフォルト値は`nil`です。
+
+## CSEDataToDictionary
+
+受け取ったCSEData型のデータを[String: Any]型にして返します。主にUserDefaultsに保存したりする時に使用します。
+
+第一引数はCSEData型で、変換して欲しいカスタム検索エンジンのデータを入れます。
+
+第一引数が[String: CSEData]型の場合、複数のQuick Search Engineのデータとして扱われ、そのリストを[String: Any]型で返します。
+
