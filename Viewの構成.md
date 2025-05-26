@@ -11,7 +11,6 @@ CSEはSwiftUIでGUI部分を開発しています。おおまかに7つのシー
 @Bindingで以下のデータを受け付けます。
 - cseType: String型、`defaultCSE, privateCSE, quickCSE`のどれか
 - cseID: String?型、Quick Search Engineの場合、そのID(キーワード)
-- exCSEData: CSEData型、設定画面の規定値。例えば「デフォルトの検索エンジン」ボタンを押したら現在のデフォルトの検索エンジンの設定を渡すことを想定しています。
 
 以下のViewもあります。
 - EditSEViewPostData: POSTデータを追加、編集、削除する画面です。
