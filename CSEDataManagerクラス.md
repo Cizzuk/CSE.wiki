@@ -80,6 +80,8 @@ Quick Search Engineのデータとして保存されます。
 
 第一引数のkeywordに変更先のキーワードを入れます、このキーワードのデータとして保存します。
 
+replace引数にtrueを入れると、すでにキーワードが使用されている場合に上書きします。デフォルト値はfalseです。
+
 この場合はエラーがthrowsされることもあります。エラーは同クラスのsaveCSEDataError列挙型で返されます。各エラーは以下の通りです。
 
 #### keyBlank
@@ -92,7 +94,7 @@ URLが空白(`""`)です。Quick Search EngineのURLは空白にできません�
 
 #### keyUsed
 
-変更先のキーワードがすでに使用されています。
+変更先のキーワードがすでに使用されています。replaceがtrueの場合は発生しません。
 
 ## replaceQuickCSEData
 
