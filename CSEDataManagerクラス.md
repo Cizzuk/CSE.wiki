@@ -66,6 +66,8 @@ DeviceCSEs型のデータをDefault Search Engine, Private Search Engine, Quick 
 
 第一引数はCSEData型で、保存したいカスタム検索エンジンのデータを入れます。
 
+`uploadCloud`引数はBool型で、falseにするとiCloudのアップロードをせずに保存します。デフォルト値は`true`です。
+
 ### 第二引数がCSEType型の場合
 
 指定された検索エンジンのデータとして保存します。デフォルト値は`defaultCSE`です。
