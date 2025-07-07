@@ -8,9 +8,9 @@ CSEはSwiftUIでGUI部分を開発しています。おおまかに7つのシー
 
 カスタム検索エンジンの編集画面です。
 
-@Bindingで以下のデータを受け付けます。
-- cseType: String型、`defaultCSE, privateCSE, quickCSE`のどれか
-- cseID: String?型、Quick Search Engineの場合、そのID(キーワード)
+以下の変数を設定して利用します。
+- cseType: CSEDataManager.CSEType型、`.defaultCSE, .privateCSE, .quickCSE`のいずれかで、デフォルトは`.defaultCSE`です。
+- cseID: String?型、Quick Search Engineの場合のみ利用します。デフォルト`nil`です。
 
 以下のViewもあります。
 - EditSEViewPostData: POSTデータを追加、編集、削除する画面です。
