@@ -10,7 +10,7 @@ CSEとCSE Extensionの両方で利用されているクラスで、CSEのデー�
 
 ### CSEData
 
-Encodableな構造体で、ひとつのカスタム検索エンジンの設定を表現できます。
+Encodable, Equatableな構造体で、ひとつのカスタム検索エンジンの設定を管理できます。
 
 ### DeviceCSEs
 
@@ -35,6 +35,12 @@ iCloud関連機能はCloudKitManagerクラスが担当しているのでここ�
 デバイスに保存されている全てのQuick Search Engineのデータを、[String: CSEData]型で返します。
 
 引数はありません。
+
+## checkQuickCSEExists
+
+特定のキーワードのクイック検索エンジンがすでに存在するかをBool型で返す関数です。
+
+第一引数はString型で、調べたいクイック検索エンジンのキーワードを入れます。
 
 ## parseCSEData
 
@@ -122,3 +128,16 @@ CSEData型のpostから、不要なデータを削除して`[[String: String]]`�
 
 第一引数は`[[String: String]]`型でフィルタして欲しいPOST Dataを入れます。
 
+## postDataToString
+
+`[[String: String]]`型の状態のPOSTデータをFirefoxなどで利用されている形のテキストデータに変換します。
+
+第一引数は`[[String: String]]`型で、変換したいPOSTデータを入れます。
+
+joinおよびseparator引数は任意で、共にString型で、それぞれデフォルトは`=`と`&`です。keyとvalueの接続部分と、POSTデータ同士の接続部分の記号になります。
+
+## importDeviceCSEs
+
+DeviceCSEs型のデータからデバイス上の検索エンジンの設定を上書きします。バックアップの復元で利用しています。
+
+from引数はDeviceCSEs型で、保存したいデータを入れます。
