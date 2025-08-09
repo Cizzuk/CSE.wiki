@@ -46,7 +46,9 @@ iCloud関連機能はCloudKitManagerクラスが担当しているのでここ�
 
 受け取った辞書型のカスタム検索エンジンのデータをCSEData型の状態にして返します。
 
-第一引数は[String: Any]型で、カスタム検索エンジンのデータを入れてください。Stringの部分を見て、欠損しているデータはデフォルト値が設定され、不要なデータは無視されます。
+第一引数は[String: Any]型で、カスタム検索エンジンのデータを入れます。Stringの部分を見て、欠損しているデータはデフォルト値が設定され、不要なデータは無視されます。
+
+第一引数が[String: [String: Any]]型の場合、複数のクイック検索エンジンとして処理されます。
 
 `id`引数はString?型で、Quick Search Engineのキーワードを指定します。デフォルト値は`nil`です。
 
@@ -136,8 +138,28 @@ CSEData型のpostから、不要なデータを削除して`[[String: String]]`�
 
 joinおよびseparator引数は任意で、共にString型で、それぞれデフォルトは`=`と`&`です。keyとvalueの接続部分と、POSTデータ同士の接続部分の記号になります。
 
+## exportDeviceCSEsAsJSON
+
+デバイス上の全てのカスタム検索エンジンの設定をString?形式で返します。`nil`の場合はパースに失敗しています。
+
+JSONの中には`"type": "net.cizzuk.cse.deviceCSEs"`と`version`キーに書き出し時のCSEのバージョンが記録されます。
+
+## importDeviceCSEsFromJSON
+
+JSONからカスタム検索エンジンの設定を復元して上書きします。
+
+第一引数はString型で、UTF-8のJSONデータを入れます。
+
+失敗した場合、jsonErrorを投げます。
+
 ## importDeviceCSEs
 
 DeviceCSEs型のデータからデバイス上の検索エンジンの設定を上書きします。バックアップの復元で利用しています。
 
 from引数はDeviceCSEs型で、保存したいデータを入れます。
+
+## jsonDictToString
+
+第一引数はAny型で、これに入れられたデータをJSONへ変換し、String?型で返します。失敗した場合nilが返されます。
+
+CSEDataやDeviceCSEsの変換に用いられています。
