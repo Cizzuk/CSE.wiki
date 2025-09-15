@@ -118,9 +118,7 @@ URLが空白(`""`)です。Quick Search EngineのURLは空白にできません�
 
 デバイスからひとつのQuick Search Engineを削除します。
 
-第一引数がString型の場合、キーワードを指定して削除します。
-
-第一引数がIndexSet型の場合、インデックス番号を指定して削除します。
+第一引数はString型で、キーワードを指定します。
 
 ## cleanPostData
 
