@@ -7,7 +7,7 @@ Safariの検索エンジンを変更することが主な目的であり、さ�
 
 ## 外部リンク
 
-- [CSEのホームページ](https://cizzuk.net/app/cse/)
+- [CSEのホームページ](https://cizzuk.net/projects/cse/)
 - [App Storeのリンク](https://apps.apple.com/app/cse/id6445840140)
 - [GitHubリポジトリ](https://github.com/Cizzuk/CSE/)
 - [デベロッパのホームページ](https://cizzuk.net/)
