@@ -144,10 +144,6 @@ Firefoxなどで利用されているテキストデータになっているPOST
 
 joinおよびseparator引数は任意で、共にString型で、それぞれデフォルトは`=`と`&`です。keyとvalueの接続部分と、POSTデータ同士の接続部分の記号になります。
 
-## removeSafariCheckParameters
-
-第一引数はString型で、渡されたURLから、Safari特有のチェック用パラメータをURLから削除して返します。
-
 ## exportDeviceCSEsAsJSON
 
 デバイス上の全てのカスタム検索エンジンの設定をString?形式で返します。`nil`の場合はパースに失敗しています。
