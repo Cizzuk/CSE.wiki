@@ -136,6 +136,18 @@ CSEData型のpostから、不要なデータを削除して`[[String: String]]`�
 
 joinおよびseparator引数は任意で、共にString型で、それぞれデフォルトは`=`と`&`です。keyとvalueの接続部分と、POSTデータ同士の接続部分の記号になります。
 
+## postDataToDictionary
+
+Firefoxなどで利用されているテキストデータになっているPOSTデータを、CSEで利用可能な`[[String: String]]`型に変換します。
+
+第一引数はString型で、変換したいPOSTデータを入れます。
+
+joinおよびseparator引数は任意で、共にString型で、それぞれデフォルトは`=`と`&`です。keyとvalueの接続部分と、POSTデータ同士の接続部分の記号になります。
+
+## removeSafariCheckParameters
+
+第一引数はString型で、渡されたURLから、Safari特有のチェック用パラメータをURLから削除して返します。
+
 ## exportDeviceCSEsAsJSON
 
 デバイス上の全てのカスタム検索エンジンの設定をString?形式で返します。`nil`の場合はパースに失敗しています。
